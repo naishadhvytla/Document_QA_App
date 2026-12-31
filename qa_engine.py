@@ -1,11 +1,10 @@
 from langchain_community.document_loaders import PyPDFLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.vectorstores import FAISS
-from langchain_community.embeddings import OllamaEmbeddings
-from langchain_community.llms import Ollama
-from langchain.chains.question_answering import load_qa_chain
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import FAISS
+from langchain_ollama import OllamaEmbeddings, OllamaLLM
+from langchain_classic.chains.question_answering import load_qa_chain
 from docx import Document
-from langchain.schema import Document as LangchainDocument
+from langchain_core.documents import Document as LangchainDocument
 
 # ✅ For PDFs
 def process_pdf(file_path):
@@ -33,10 +32,10 @@ def process_docx(file_path):
 
 # ✅ Query Answering
 def answer_query(vector_store, query):
-    llm = Ollama(model="llama3")
+    llm = OllamaLLM(model="llama3")
     retriever = vector_store.as_retriever()
-    docs = retriever.get_relevant_documents(query)
+    docs = retriever.invoke(query)
 
     chain = load_qa_chain(llm, chain_type="stuff")
-    response = chain.run(input_documents=docs, question=query)
-    return response
+    response = chain.invoke({"input_documents": docs, "question": query})
+    return response["output_text"]

@@ -1,4 +1,9 @@
-ollama
-langchain
-langchain-community
-langchain-core
+streamlit
+langchain-classic>=1.0,<2
+langchain-community>=0.4,<0.5
+langchain-core>=1.0,<2
+langchain-ollama>=1.0,<2
+langchain-text-splitters>=1.0,<2
+faiss-cpu
+pypdf
+python-docx
